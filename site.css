@@ -977,3 +977,23 @@ body:has(.audit-landing)>.skip-link:hover{color:#fff}
 .author{align-items:start;margin-bottom:72px}
 .author h2{margin-top:6px}
 .author p:last-of-type{margin-bottom:10px}
+
+/* Lead form inside the contact dialog */
+.lead-form{display:grid;gap:16px;margin-top:22px}
+.lead-form .lead-status:empty{display:none}
+.lead-form .lead-consent{margin-top:2px;font-size:13px;line-height:1.5;color:var(--muted)}
+.lead-form .lead-consent a{color:var(--ink);text-decoration:underline;text-decoration-color:#b3b3b3}
+.lead-form label{display:grid;gap:6px;font-size:15px;font-weight:500;color:var(--ink)}
+.lead-form input,.lead-form textarea{width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid #bdbdbd;border-radius:5px;background:#fff;color:var(--ink);font:400 16px/1.5 var(--sans)}
+.lead-form textarea{resize:vertical;min-height:104px}
+.lead-form input:focus,.lead-form textarea:focus{outline:2px solid var(--ink);outline-offset:1px;border-color:var(--ink)}
+.lead-form .button{width:100%;margin-top:4px}
+.lead-form .button:disabled{opacity:.6;cursor:default}
+.lead-form .note{margin:0}
+.lead-form .lead-status{color:var(--ink)}
+.lead-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.lead-done{margin-top:6px}
+.lead-done h3{margin:0 0 8px;font:400 26px/1.2 var(--serif)}
+.lead-done .button{margin-top:18px}
+
+.lead-form .lead-status a{color:var(--ink);text-decoration:underline;text-decoration-color:#b3b3b3}

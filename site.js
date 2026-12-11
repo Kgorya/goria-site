@@ -37,20 +37,58 @@
   const dialog = document.querySelector('#contact-dialog');
   if (!dialog || typeof dialog.showModal !== 'function') return;
   let trigger = null;
-  const testLink = document.querySelector('#dialog-test');
-  const emailLink = document.querySelector('#dialog-email');
+  let source = '';
+  const LEAD_URL = 'https://shop-api.goria.co/lead';
+  const form = document.querySelector('#lead-form');
+  const status = document.querySelector('#lead-status');
+  const submit = document.querySelector('#lead-submit');
+  const done = document.querySelector('#lead-done');
+  const dialogHead = [document.querySelector('#contact-dialog-title'), document.querySelector('#lead-intro')];
+  const showForm = () => { dialogHead.forEach(el => { el.hidden = false; }); form.hidden = false; done.hidden = true; status.textContent = ''; submit.disabled = false; };
   document.querySelectorAll('[data-contact]').forEach(link => {
     link.setAttribute('aria-haspopup', 'dialog');
     link.addEventListener('click', event => {
       event.preventDefault();
+      const parent = link.closest('dialog');
+      if (parent && parent !== dialog) parent.close();
       trigger = link;
-      const topic = link.dataset.topic || 'Моя задача для бізнесу';
-      emailLink.href = `mailto:kostya.gorya@gmail.com?subject=${encodeURIComponent(topic)}`;
+      source = link.dataset.source || location.pathname;
+      const topic = link.dataset.topic || 'Обговоримо вашу задачу';
       document.querySelector('#contact-dialog-title').textContent = topic;
+      document.querySelector('#lead-intro').textContent = link.dataset.intro || 'Залиште контакт. Я напишу вам.';
+      document.querySelector('#lead-field-label').textContent = link.dataset.field || 'Коротко про задачу, за бажанням';
+      submit.textContent = link.dataset.submit || 'Надіслати →';
+      showForm();
       dialog.showModal();
-      testLink.focus();
+      form.elements.name.focus();
     });
   });
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    const data = Object.fromEntries(new FormData(form));
+    if (!data.name.trim() || !data.contact.trim()) {
+      status.textContent = 'Вкажіть ім’я та контакт.';
+      return;
+    }
+    submit.disabled = true;
+    status.textContent = 'Надсилаю…';
+    data.source = source;
+    try {
+      const response = await fetch(LEAD_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+      if (response.status === 429) throw new Error('rate');
+      if (!response.ok) throw new Error('fail');
+      form.reset();
+      form.hidden = true;
+      dialogHead.forEach(el => { el.hidden = true; });
+      done.hidden = false;
+      document.querySelector('#lead-done-close').focus();
+    } catch (error) {
+      submit.disabled = false;
+      const lead = error.message === 'rate' ? 'Забагато спроб.' : 'Не вдалося надіслати.';
+      status.innerHTML = `${lead} Напишіть мені в <a href="https://t.me/Goria_Konstantin" target="_blank" rel="noopener noreferrer">Telegram</a> або на <a href="mailto:kostya.gorya@gmail.com">kostya.gorya@gmail.com</a>.`;
+    }
+  });
+  document.querySelector('#lead-done-close').addEventListener('click', () => dialog.close());
   dialog.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => {
     const rect = dialog.getBoundingClientRect();

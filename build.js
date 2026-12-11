@@ -53,12 +53,17 @@ function footer(locale = defaultLocale, active = '') {
   </div></div><div class="footer-bar"><div class="shell footer-bottom"><span>© ${new Date().getFullYear()} Костянтин Горя</span><a href="/privacy.html">Конфіденційність</a><a href="/terms.html">Умови співпраці</a>${settings}</div></div></footer>
   <dialog class="contact-dialog" id="contact-dialog" aria-labelledby="contact-dialog-title"><div class="contact-dialog-inner">
     <button class="dialog-close" type="button" aria-label="Закрити">×</button>
-    <h2 id="contact-dialog-title">Обговоримо вашу задачу</h2><p>Оберіть зручний формат зв’язку</p>
-    <a class="button" id="dialog-test" href="/free-audit/">Пройти швидкий аудит →</a>
-    <p class="note">${dialogNote}</p>
-    <a class="text-link" href="${PERSONAL_TG}" target="_blank" rel="noopener noreferrer">Написати Костянтину напряму →</a>
-    <p class="note">Для швидких запитань або особистого обговорення</p>
-    <a class="email-fallback" id="dialog-email" href="mailto:kostya.gorya@gmail.com" target="_blank" rel="noopener noreferrer">Без Telegram · написати на email</a>
+    <h2 id="contact-dialog-title">Обговоримо вашу задачу</h2><p id="lead-intro">Залиште контакт. Я напишу вам.</p>
+    <form class="lead-form" id="lead-form" novalidate>
+      <label>Ім’я<input name="name" type="text" required maxlength="100" autocomplete="name"></label>
+      <label>Telegram або телефон<input name="contact" type="text" required maxlength="150" autocomplete="off" placeholder="@нік або +380…"></label>
+      <label><span id="lead-field-label">Коротко про задачу, за бажанням</span><input name="task" type="text" maxlength="1500" autocomplete="off"></label>
+      <div class="lead-hp" aria-hidden="true"><label>Company<input name="company" type="text" tabindex="-1" autocomplete="off"></label></div>
+      <button class="button" id="lead-submit" type="submit">Надіслати →</button>
+      <p class="note lead-status" id="lead-status" role="status" aria-live="polite"></p>
+      <p class="note lead-consent">Надсилаючи, ви погоджуєтесь з <a href="/privacy.html">обробкою даних</a>.</p>
+    </form>
+    <div class="lead-done" id="lead-done" hidden><h3>Дякую, заявку отримано</h3><p>Я зв’яжуся з вами в Telegram або за телефоном.</p><button class="button" type="button" id="lead-done-close">Закрити</button></div>
   </div></dialog><script src="/site.js?v=${assetVersion('site.js')}" defer></script>`;
   return shellText(html, locale);
 }
